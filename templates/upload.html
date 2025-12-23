@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4">
+    <h3 class="text-center mb-3">Upload CSV File</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" class="form-control" required>
+
+        <button class="btn btn-primary w-100 mt-3">Upload</button>
+    </form>
+</div>
+
+{% endblock %}

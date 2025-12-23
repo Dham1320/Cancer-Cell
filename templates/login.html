@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #2a0f73, #3d0099);
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .login-card {
+        width: 420px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px 35px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-title {
+        font-size: 30px;
+        font-weight: 700;
+        color: white;
+        text-align: center;
+    }
+
+    .login-sub {
+        text-align: center;
+        color: #e5e5e5;
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+
+    .login-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 12px;
+        border-radius: 10px;
+        color: white;
+    }
+
+    .login-input::placeholder {
+        color: #dddddd;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #3c47ff, #2916d3);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    .reg-link {
+        color: #fdd835;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .reg-link:hover {
+        color: white;
+        text-shadow: 0 0 10px yellow;
+    }
+</style>
+
+<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="login-card">
+
+        <h2 class="login-title">Welcome Back</h2>
+        <p class="login-sub">Login to continue your prediction dashboard</p>
+
+        <form method="POST" action="/login">
+
+            <label class="text-white">Email</label>
+            <input type="email" name="email" class="login-input mb-3" placeholder="Enter your email" required>
+
+            <label class="text-white">Password</label>
+            <input type="password" name="password" class="login-input mb-4" placeholder="Enter your password" required>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <p class="text-center text-white mt-3">
+                New user?
+                <a href="/register" class="reg-link">Create an account</a>
+            </p>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

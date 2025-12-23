@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="text-center mb-4">CSV Preview</h3>
+
+<div class="table-responsive">
+    {{ table | safe }}
+</div>
+
+<div class="text-center mt-3">
+    <a href="/result" class="btn btn-primary">Show Result</a>
+</div>
+
+{% endblock %}

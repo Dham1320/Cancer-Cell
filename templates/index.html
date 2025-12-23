@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Google Fonts & Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    .dashboard-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #333;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-subtitle {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 40px;
+        color: #666;
+    }
+
+    .card-box {
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        transition: 0.3s;
+        text-align: center;
+    }
+
+    .card-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-icon {
+        font-size: 40px;
+        color: #6c63ff;
+        margin-bottom: 15px;
+    }
+
+    .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .btn-dashboard {
+        background-color: #6c63ff;
+        color: white;
+        border-radius: 30px;
+        padding: 10px 25px;
+        border: none;
+    }
+
+    .btn-dashboard:hover {
+        background-color: #5147e7;
+    }
+</style>
+
+
+<h2 class="dashboard-title">Welcome, {{ session['user'] }} 👋</h2>
+<p class="dashboard-subtitle">Manage your cancer prediction workflow from one place</p>
+
+<div class="row g-4">
+
+    <!-- Upload -->
+    <div class="col-md-4">
+        <div class="card-box">
+            <i class="fa-solid fa-upload card-icon"></i>
+            <div class="card-title">Upload CSV</div>
+            <p>Upload patient or cell data for analysis.</p>
+            <a href="/upload" class="btn btn-dashboard">Go to Upload</a>
+        </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="col-md-4">
+        <div class="card-box">
+            <i class="fa-solid fa-eye card-icon"></i>
+            <div class="card-title">Preview Data</div>
+            <p>Check dataset before generating predictions.</p>
+            <a href="/preview" class="btn btn-dashboard">View Preview</a>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="col-md-4">
+        <div class="card-box">
+            <i class="fa-solid fa-chart-line card-icon"></i>
+            <div class="card-title">Prediction Results</div>
+            <p>View the prediction outcomes of uploaded data.</p>
+            <a href="/result" class="btn btn-dashboard">Show Results</a>
+        </div>
+    </div>
+
+    <!-- History -->
+    <div class="col-md-4">
+        <div class="card-box">
+            <i class="fa-solid fa-clock-rotate-left card-icon"></i>
+            <div class="card-title">History</div>
+            <p>Access previously uploaded datasets.</p>
+            <a href="/history" class="btn btn-dashboard">View History</a>
+        </div>
+    </div>
+
+    <!-- About -->
+    <div class="col-md-4">
+        <div class="card-box">
+            <i class="fa-solid fa-circle-info card-icon"></i>
+            <div class="card-title">About App</div>
+            <p>Learn more about prediction methodology.</p>
+            <a href="/about" class="btn btn-dashboard">About Project</a>
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="col-md-4">
+        <div class="card-box">
+            <i class="fa-solid fa-right-from-bracket card-icon"></i>
+            <div class="card-title">Logout</div>
+            <p>Sign out and secure your account.</p>
+            <a href="/logout" class="btn btn-danger px-4">Logout</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
